@@ -144,8 +144,8 @@ export function CandidateSelectAndExplore({
     for (const [contestsStr, voteTallies] of Object.entries(
       electionJson.correlationsResult,
     )) {
-      const entryContests: ContestId[] = JSON.parse(contestsStr).map((x: string) =>
-        parseInt(x, 10),
+      const entryContests: ContestId[] = JSON.parse(contestsStr).map(
+        (x: string) => parseInt(x, 10),
       );
       if (
         !entryContests.includes(horizContest) ||
@@ -158,8 +158,8 @@ export function CandidateSelectAndExplore({
       const vertIdx = entryContests.indexOf(vertContest);
 
       for (const [voteStr, tally] of Object.entries(voteTallies)) {
-        const vote: CandidateId[] = JSON.parse(voteStr).map((x: string | null) =>
-          x ? parseInt(x, 10) : UNDERVOTE_SENTINEL,
+        const vote: CandidateId[] = JSON.parse(voteStr).map(
+          (x: string | null) => (x ? parseInt(x, 10) : UNDERVOTE_SENTINEL),
         );
         const horizVote = vote[horizIdx];
         const vertVote = vote[vertIdx];
@@ -329,7 +329,7 @@ export function CandidateSelectAndExplore({
             </section>
           );
         })()}
-      {!twoContestGrid && selectedCandidates.length > 0 && (
+      {selectedCandidates.length > 0 && (
         <section className="results-display">
           <h2>
             Among {totalBallotsInFilteredResult.toLocaleString()} voters who
