@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# for misc local organization/experiments untracked by git
+misc/
+
